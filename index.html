@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta Secreta 2 by myeya</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: rgb(194, 197, 197); 
+      overflow-x: hidden;
+    }
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .heart {
+      position: absolute;
+      animation: fall linear forwards;
+      color: rgba(255,0,0,0.6);
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      flex-direction: column;
+      position: relative;
+      z-index: 2;
+    }
+    .active {
+      display: flex;
+    }
+    .password-screen {
+      flex-direction: column;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .key {
+      background-color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 4px 4px 8px rgba(0,0,0,0.15);
+    }
+    .key:hover {
+      background-color: #e6f0f5;
+      transform: translateY(-3px);
+    }
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+    .notepad {
+      background-color: #f9f9f9;
+      border: 3px solid #000000;
+      padding: 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 1000px;
+      text-align: left;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      line-height: 1.6;
+      box-shadow: 8px 8px 15px rgba(0,0,0,0.2);
+    }
+    .notepad h3 {
+      margin-top: 0;
+    }
+    .password-img {
+      width: 260px; 
+      height: 150px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 6px 6px 15px rgba(0,0,0,0.3);
+      margin-bottom: 20px;
+    }
+    .note-img {
+      width: 100%;
+      max-width: 450px;
+      height: auto;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      box-shadow: 4px 4px 12px rgba(0,0,0,0.2);
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 15px;
+      background-color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 4px 4px 8px rgba(0,0,0,0.15);
+      transition: all 0.2s ease;
+    }
+    .back-btn:hover {
+      background-color: #ded8d8;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+<div class="hearts"></div>
+<div id="passwordScreen" class="screen password-screen active">
+<img src="https://acortar.link/el8Gwt" 
+     alt="Imagen decorativa" 
+     class="password-img" 
+     style="width: 300px; height: auto;">
+  <h2>🔒 Ingresa la contraseña</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="checkPassword()">✔</button>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <button class="key" onclick="deleteLast()">⌫</button>
+  </div>
+</div>
+<div id="notepadScreen" class="screen">
+  <div class="notepad" style="text-align: center;">
+    
+<h3 style="text-align: left; margin-bottom: 0;">📅 24 Agosto 2025</h3>
+<h4 style="text-align: left; margin-top: 0;">💌 Mi Princesa Hermosa</h4>
+<p style="text-align: justify;">
+  Ayer me preguntaste porque te amo, del momento no sabia como decirtelo con las palabras indicadas, prometi responderia cada que tuvieras dudas, 
+  se que demore y perdoname por demorar tanto en responder, pero aqui esta la respuesta con las palabras indicadas o espero sean esas.
+  Lo se, soy muy cursi, muy muy cursi, pero, sabes?. No me importa, porque sabes la cantidad
+  de gente que busca al amor de su vida y toda la vida no la puede encontrar? Yo lo encontre!...
+  Porque yo te quiero asi como sos "Loca y amorosa a la ves", asi es loca, toxica, peligrosa, amorosa
+  rebelde, pero tambien que siente, que ama, que ve lo bello de vida.
+</p>
+<p style="text-align: justify;">
+  Capaz de mover cielo y tierra con alguien que no te merece, pero te imaginas lo que podriamos
+  lograr con alguien que si te ama, dejame ser ese alguien nada mas eso. Te Amo, con todas
+  tus imperfecciones, que te hacen perfecta para mi, si logras entender?, a mi no me importa
+  si no eres perfecta, si yo tampoco lo soy, tampoco soy perfecto. Lo único que me importa es
+  que seamos perfectos el uno para el otro.
+</p>
+<p style="text-align: justify;">
+  Tu, me completas, cuando alguien se da cuenta, de querer pasar el resto de su vida con la
+  otra persona, yo quiero que el resto de mi vida empiee ya, pero contigo, porque como te lo
+  dije ayer, tu vales la pena, vales el luchar por ti dia tras dia, y yo quiero que te des esa oportunidad
+  conmigo.
+</p>
+<p style="text-align: justify;">
+  Te quiero asi en todas y cada una de tus versiones, con todos tus tornillos y sin uno de ellos
+  con todas tus lagrimas y tambien tus risas, con tus logros y fracasos. te quiero asi incontrolable
+  por haber tenido un mal dia, porque se que solo se necesitan de buenos momentos y es que se que no todo va a ser perfecto
+  pero tampoco pretendo que lo sea, porque cuando te miro asi sea por una foto, me pregunto, que mas puedo pedir si contigo se que puedo lograr muchas cosas, contigo encontre la olla al final del arcoiris, por eso te quiero asi, tal y como te conocí
+  te acepto tal y como eres, quiero que tu tambien me aceptes, y que empecemos algo juntos sin trueques y que todo esta ves sea real...
+
+  Te amo de todas las maneras posibles, con tus errores, con tus imperfecciones. ♡
+</p>
+    <button class="back-btn" onclick="goBack()">🔙 Inicio</button>
+  </div>
+</div>
+<script>
+  function crearCorazones() {
+    const heartsContainer = document.querySelector('.hearts');
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+      heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 8000);
+    }, 500);
+  }
+  crearCorazones();
+  const correctPassword = '1208';
+  let input = '';
+  function enterDigit(digit) {
+    if (input.length < 4) {
+      input += digit;
+      updateDisplay();
+    }
+  }
+  function deleteLast() {
+    input = input.slice(0, -1);
+    updateDisplay();
+  }
+  function updateDisplay() {
+    document.getElementById('inputDisplay').textContent = input.padEnd(4, '•');
+  }
+  function checkPassword() {
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorrecta, intenta de nuevo');
+        input = '';
+        updateDisplay();
+      }
+    } else {
+      alert('Debes ingresar los 4 dígitos.');
+    }
+  }
+  function goBack() {
+    document.getElementById('notepadScreen').classList.remove('active');
+    document.getElementById('passwordScreen').classList.add('active');
+    input = '';
+    updateDisplay();
+  }
+</script>
+</body>
+</html>
